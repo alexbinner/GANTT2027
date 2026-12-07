@@ -93,35 +93,40 @@
 
 
         // config 
-        const config = {
-            type: 'bar',
-            data,
-            options: {
-                indexAxis: 'y',
-                scales: {
-                    x: {
-                        min: '2027-01-01',
-                        type: 'time',
-                    
-                        adapters: {
-                            date: {
-                                locale: ja
-                            }
-                        },
-                    
-                        time: {
-                            unit: 'day',
-                    
-                            displayFormats: {
-                                day: 'M月d日(E)'
-                            },
+// config
+const config = {
+    type: 'bar',
+    data,
+    options: {
+        indexAxis: 'y',
+        scales: {
+            x: {
+                min: '2026-12-24',
+                type: 'time',
 
-                    y: {
-                        beginAtZero: true
+                adapters: {
+                    date: {
+                        locale: ja
                     }
+                },
+
+                time: {
+                    unit: 'day',
+
+                    displayFormats: {
+                        day: 'M月d日(E)'
+                    },
+
+                    tooltipFormat: 'yyyy年M月d日(E)'
                 }
+            },
+
+            y: {
+                beginAtZero: true
             }
-        };
+        }
+    }
+};
 
         // render init block
         const myChart = new Chart(
