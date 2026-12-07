@@ -53,8 +53,8 @@
         </div>
     </div>
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
-    <script
-        src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/date-fns/locale/ja/cdn.min.js"></script>
     <script>
         // setup 
         const data = {
@@ -102,10 +102,20 @@
                     x: {
                         min: '2027-01-01',
                         type: 'time',
+                    
+                        adapters: {
+                            date: {
+                                locale: ja
+                            }
+                        },
+                    
                         time: {
-                            unit: 'day'
-                        }
-                    },
+                            unit: 'day',
+                    
+                            displayFormats: {
+                                day: 'M月d日(E)'
+                            },
+
                     y: {
                         beginAtZero: true
                     }
