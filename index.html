@@ -149,9 +149,17 @@ const config = {
             config
         );
 
-        // Instantly assign Chart.js version
+        // Instantly display today's date in Japanese
         const chartVersion = document.getElementById('chartVersion');
-        chartVersion.innerText = Chart.version;
+        
+        const today = new Date();
+        
+        chartVersion.innerText = today.toLocaleDateString('ja-JP', {
+            year: 'numeric',
+            month: 'long',
+            day: 'numeric',
+            weekday: 'long'
+        });
     </script>
 
 </body>
