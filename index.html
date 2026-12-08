@@ -89,6 +89,42 @@
     <script>
 
         // =====================================
+        // EVENT LINKS
+        // =====================================
+
+        const eventLinks = [
+
+            '', // 冬休み
+
+            'https://example.com/proken-tenjin', // プロ検 天神
+            'https://example.com/proken-nishi',   // プロ検 西校
+
+            'https://example.com/minecraft-online', // マイクラオンライン
+
+            'https://example.com/kodomo-shokudo', // こども食堂
+
+            'https://example.com/seminar-nishi',  // セミナー 西校
+            'https://example.com/seminar-tenjin', // セミナー 天神
+
+            '', // 春休み
+
+            'https://example.com/seminar-nishi',  // 6月 西校
+            'https://example.com/seminar-tenjin', // 6月 天神
+
+            '', // 夏休み
+
+            'https://example.com/summer-nishi',  // 自由研究 西校
+            'https://example.com/summer-tenjin', // 自由研究 天神
+
+            'https://example.com/seminar-nishi',  // 9月 西校
+            'https://example.com/seminar-tenjin', // 9月 天神
+
+            '' // 冬休み
+
+        ];
+
+
+        // =====================================
         // SETUP
         // =====================================
 
@@ -212,6 +248,38 @@
 
                 maintainAspectRatio: false,
 
+                // CLICK ON EVENT BAR
+                onClick: function(event, elements) {
+
+                    if (elements.length > 0) {
+
+                        const index = elements[0].index;
+
+                        const url = eventLinks[index];
+
+                        if (url) {
+                            window.open(
+                                url,
+                                '_blank',
+                                'noopener,noreferrer'
+                            );
+                        }
+
+                    }
+
+                },
+
+                // MOUSE CURSOR
+                onHover: function(event, elements) {
+
+                    event.native.target.style.cursor =
+                        elements.length > 0 &&
+                        eventLinks[elements[0].index]
+                            ? 'pointer'
+                            : 'default';
+
+                },
+
                 scales: {
 
                     x: {
@@ -275,6 +343,16 @@
                                     day: 'numeric',
                                     weekday: 'long'
                                 }).format(date);
+
+                            },
+
+                            afterBody: function(items) {
+
+                                const index = items[0].dataIndex;
+
+                                return eventLinks[index]
+                                    ? 'クリックして詳細を見る'
+                                    : '';
 
                             }
 
