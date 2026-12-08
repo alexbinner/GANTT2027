@@ -1,20 +1,29 @@
+
 <!doctype html>
 <html lang="ja">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
     <title>マイクラコースとイベントの予定表</title>
+
     <style>
         * {
             margin: 0;
             padding: 0;
+            box-sizing: border-box;
             font-family: sans-serif;
         }
 
+        body {
+            width: 100%;
+            min-height: 100vh;
+        }
+
         .chartMenu {
-            width: 100vw;
-            height: 40px;
+            width: 100%;
+            min-height: 40px;
             background: #1A1A1A;
             color: rgba(54, 162, 235, 1);
         }
@@ -25,196 +34,289 @@
         }
 
         .chartCard {
-            width: 100vw;
-            height: calc(100vh - 40px);
+            width: 100%;
+            min-height: calc(100vh - 40px);
             background: rgba(54, 162, 235, 0.2);
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             justify-content: center;
+            padding: 20px 0;
         }
 
         .chartBox {
-            width: 700px;
+            width: calc(100% - 40px);
+            max-width: 1200px;
             padding: 20px;
             border-radius: 20px;
             border: solid 3px rgba(54, 162, 235, 1);
             background: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            .chartMenu p {
+                font-size: 15px;
+            }
+
+            .chartBox {
+                width: calc(100% - 20px);
+                padding: 10px;
+            }
         }
     </style>
 </head>
 
 <body>
+
     <div class="chartMenu">
-        <p>マイクラコースとイベントの予定表 [<span id="chartVersion"></span>] </p>
+        <p>
+            マイクラコースとイベントの予定表
+            [<span id="chartVersion"></span>]
+        </p>
     </div>
+
     <div class="chartCard">
-        <div class="chartBox">
+        <div class="chartBox" id="chartBox">
             <canvas id="myChart"></canvas>
         </div>
     </div>
-    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js/dist/chart.umd.min.js"></script>
+
     <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
     <script>
 
-// setup
-const data = {
-    labels: [
-        '冬休み',
-        'プログラミング能力検定 対策講座 天神校 1月18日(月)16時～',
-        'プログラミング能力検定 対策講座 西校 1月22日(金)16時～',
-        'マイクラオンライン講座 1月21日(木)16時～',
-        'こども食堂イベント 2月6日(土)',
-        '英語でマイクラセミナー 西校 2月27日(土)13時～',
-        '英語でマイクラセミナー 天神校 2月28日(日)13時～',
-        '春休み',
-        '英語でマイクラセミナー 西校 6月5日(土)13時～',
-        '英語でマイクラセミナー 天神校 6月6日(日)13時～',
-        '夏休み',
-        '夏休み自由研究 西校 7月23日(金)10時～',
-        '夏休み自由研究 天神校 7月26日(月)10時～',
-        '英語でマイクラセミナー 西校 9月25日(土)13時～',
-        '英語でマイクラセミナー 天神校 9月26日(日)13時～',
-        '冬休み'
-    ],
+        // =====================================
+        // SETUP
+        // =====================================
 
-    datasets: [{
-        label: 'マイクラコースとイベントの予定表',
+        const data = {
 
-        data: [
-            ['2026-12-24', '2027-01-06'],
-            ['2027-01-18', '2027-01-18'],
-            ['2027-01-22', '2027-01-22'],
-            ['2027-01-21', '2027-01-21'],
-            ['2027-02-06', '2027-02-06'],
-            ['2027-02-27', '2027-02-27'],
-            ['2027-02-28', '2027-02-28'],
-            ['2027-03-25', '2027-04-06'],
-            ['2027-06-05', '2027-06-05'],
-            ['2027-06-06', '2027-06-06'],
-            ['2027-07-22', '2027-08-26'],
-            ['2027-07-23', '2027-07-23'],
-            ['2027-07-26', '2027-07-26'],
-            ['2027-09-25', '2027-09-25'],
-            ['2027-09-26', '2027-09-26'],
-            ['2027-12-24', '2028-01-06']
-        ],
+            labels: [
+                '冬休み',
+                'プログラミング能力検定 対策講座 天神校 1月18日(月)16時～',
+                'プログラミング能力検定 対策講座 西校 1月22日(金)16時～',
+                'マイクラオンライン講座 1月21日(木)16時～',
+                'こども食堂イベント 2月6日(土)',
+                '英語でマイクラセミナー 西校 2月27日(土)13時～',
+                '英語でマイクラセミナー 天神校 2月28日(日)13時～',
+                '春休み',
+                '英語でマイクラセミナー 西校 6月5日(土)13時～',
+                '英語でマイクラセミナー 天神校 6月6日(日)13時～',
+                '夏休み',
+                '夏休み自由研究 西校 7月23日(金)10時～',
+                '夏休み自由研究 天神校 7月26日(月)10時～',
+                '英語でマイクラセミナー 西校 9月25日(土)13時～',
+                '英語でマイクラセミナー 天神校 9月26日(日)13時～',
+                '冬休み'
+            ],
 
-        backgroundColor: [
-            'rgba(54, 162, 235, 0.8)',
-            'rgba(75, 192, 192, 0.8)',
-            'rgba(75, 192, 192, 0.8)',
-            'rgba(75, 192, 192, 0.8)',
-            'rgba(255, 159, 64, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(54, 162, 235, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(54, 162, 235, 0.8)',
-            'rgba(255, 159, 64, 0.8)',
-            'rgba(255, 159, 64, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(153, 102, 255, 0.8)',
-            'rgba(54, 162, 235, 0.8)'
-        ],
+            datasets: [{
 
-        borderColor: [
-            'rgba(54, 162, 235, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(75, 192, 192, 1)',
-            'rgba(255, 159, 64, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(54, 162, 235, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(54, 162, 235, 1)',
-            'rgba(255, 159, 64, 1)',
-            'rgba(255, 159, 64, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(153, 102, 255, 1)',
-            'rgba(54, 162, 235, 1)'
-        ],
+                label: 'マイクラコースとイベントの予定表',
 
-        borderWidth: 1,
-        barPercentage: 0.5,
-    }]
-};
+                data: [
+                    ['2026-12-24', '2027-01-06'],
+                    ['2027-01-18', '2027-01-19'],
+                    ['2027-01-22', '2027-01-23'],
+                    ['2027-01-21', '2027-01-22'],
+                    ['2027-02-06', '2027-02-07'],
+                    ['2027-02-27', '2027-02-28'],
+                    ['2027-02-28', '2027-03-01'],
+                    ['2027-03-25', '2027-04-06'],
+                    ['2027-06-05', '2027-06-06'],
+                    ['2027-06-06', '2027-06-07'],
+                    ['2027-07-22', '2027-08-26'],
+                    ['2027-07-23', '2027-07-24'],
+                    ['2027-07-26', '2027-07-27'],
+                    ['2027-09-25', '2027-09-26'],
+                    ['2027-09-26', '2027-09-27'],
+                    ['2027-12-24', '2028-01-06']
+                ],
+
+                backgroundColor: [
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(255, 159, 64, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(54, 162, 235, 0.8)'
+                ],
+
+                borderColor: [
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(255, 159, 64, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(54, 162, 235, 1)'
+                ],
+
+                borderWidth: 1,
+                barPercentage: 0.6,
+
+            }]
+
+        };
 
 
+        // =====================================
+        // DYNAMIC CHART HEIGHT
+        // =====================================
+
+        const chartBox = document.getElementById('chartBox');
+
+        const numberOfEvents = data.labels.length;
+
+        chartBox.style.height =
+            Math.max(650, numberOfEvents * 48 + 120) + 'px';
 
 
-const config = {
-    type: 'bar',
-    data,
-    options: {
-        indexAxis: 'y',
+        // =====================================
+        // CHART CONFIGURATION
+        // =====================================
 
-        scales: {
-            x: {
-                min: '2026-12-24',
-                type: 'time',
+        const config = {
 
-                time: {
-                    unit: 'day'
+            type: 'bar',
+
+            data: data,
+
+            options: {
+
+                indexAxis: 'y',
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                scales: {
+
+                    x: {
+
+                        min: '2026-12-24',
+                        max: '2028-01-07',
+
+                        type: 'time',
+
+                        time: {
+                            unit: 'month'
+                        },
+
+                        ticks: {
+
+                            callback: function(value) {
+
+                                return new Intl.DateTimeFormat('ja-JP', {
+                                    month: 'numeric',
+                                    year: 'numeric'
+                                }).format(new Date(value));
+
+                            }
+
+                        }
+
+                    },
+
+                    y: {
+
+                        beginAtZero: true,
+
+                        ticks: {
+                            autoSkip: false,
+                            font: {
+                                size: 11
+                            }
+                        }
+
+                    }
+
                 },
 
-                ticks: {
-                    callback: function(value) {
-                        return new Intl.DateTimeFormat('ja-JP', {
-                            month: 'numeric',
-                            day: 'numeric',
-                            weekday: 'short'
-                        }).format(new Date(value));
+                plugins: {
+
+                    legend: {
+                        display: false
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            title: function(items) {
+
+                                const date = new Date(items[0].parsed.x);
+
+                                return new Intl.DateTimeFormat('ja-JP', {
+                                    year: 'numeric',
+                                    month: 'long',
+                                    day: 'numeric',
+                                    weekday: 'long'
+                                }).format(date);
+
+                            }
+
+                        }
+
                     }
+
                 }
-            },
 
-            y: {
-                beginAtZero: true
             }
-        },
 
-        plugins: {
-            tooltip: {
-                callbacks: {
-                    title: function(items) {
-                        const date = new Date(items[0].parsed.x);
-
-                        return new Intl.DateTimeFormat('ja-JP', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric',
-                            weekday: 'long'
-                        }).format(date);
-                    }
-                }
-            }
-        }
-    }
-};
+        };
 
 
-        // render init block
+        // =====================================
+        // RENDER CHART
+        // =====================================
+
         const myChart = new Chart(
             document.getElementById('myChart'),
             config
         );
 
-        // Instantly display today's date in Japanese
+
+        // =====================================
+        // TODAY'S DATE IN JAPANESE
+        // =====================================
+
         const chartVersion = document.getElementById('chartVersion');
-        
+
         const today = new Date();
-        
+
         chartVersion.innerText = today.toLocaleDateString('ja-JP', {
+
             year: 'numeric',
             month: 'long',
             day: 'numeric',
             weekday: 'long'
+
         });
+
     </script>
 
 </body>
-
 </html>
