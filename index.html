@@ -345,7 +345,12 @@
                                 }).format(date);
 
                             },
-
+                            label: function(context) {
+                            
+                                return data.labels[context.dataIndex];
+                            
+                            },
+                            
                             afterBody: function(items) {
 
                                 const index = items[0].dataIndex;
